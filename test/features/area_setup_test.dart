@@ -261,7 +261,7 @@ void main() {
       expect(find.textContaining('テスト地区'), findsWidgets);
     });
 
-    testWidgets('地区を選んで来たときは早朝収集の切り替えを出さない', (tester) async {
+    testWidgets('早朝収集の対象外の地区では空の追加設定を出さない', (tester) async {
       await pumpRootApp(tester);
 
       await tester.tap(find.byIcon(Icons.settings_outlined));
@@ -269,9 +269,18 @@ void main() {
       await tester.tap(find.text('収集曜日を修正する'));
       await tester.pumpAndSettle();
 
-      // 早朝収集地区かどうかは地区データ側で確定しているので、
-      // 利用者に切り替えさせない。
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('資源物2類'),
+        300,
+        scrollable: scrollable,
+      );
+      await tester.drag(scrollable, const Offset(0, -600));
+      await tester.pumpAndSettle();
+
       expect(find.byType(SwitchListTile), findsNothing);
+      expect(find.text('その他'), findsNothing);
+      expect(find.text('地区の追加設定'), findsNothing);
     });
 
     testWidgets('外観は既定でライト、設定から切り替えられる', (tester) async {

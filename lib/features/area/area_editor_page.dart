@@ -223,8 +223,8 @@ class _AreaEditorPageState extends ConsumerState<AreaEditorPage> {
               ),
               const SizedBox(height: 12),
             ],
-            const SizedBox(height: 12),
-            _SectionTitle('その他'),
+            if (_isManualEntry || _earlyMorning) const SizedBox(height: 12),
+            if (_isManualEntry) _SectionTitle('地区の追加設定'),
             // 早朝収集地区かどうかは地区データ側で確定している（★1マークの18地区）。
             // 地区を選んで来た場合に切り替えられるようにすると、利用者が自分で
             // 判断しなければならないように見えるので、手入力のときだけ操作させる。

@@ -68,8 +68,11 @@ class WasteItem {
   /// 印の意味。知らない印は落とす。
   List<NoteMark> get marks => NoteMark.resolve(markIds);
 
-  /// 一覧の行だけでは伝わらない事情を持っているか。
-  bool get hasDetail => marks.isNotEmpty;
+  /// 詳細に冊子の補足や出し先への案内があるか。
+  bool get hasDetail => switch (categoryId) {
+    'smallAppliance' || 'battery' || 'oversized' || 'notAccepted' => true,
+    _ => marks.isNotEmpty,
+  };
 
   /// 5区分のいずれかならその区分。粗大ごみなど収集日を持たない出し先なら null。
   GarbageCategory? get category => GarbageCategory.fromId(categoryId);
