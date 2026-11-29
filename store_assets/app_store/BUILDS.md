@@ -54,3 +54,6 @@ v1.1.1（ビルド23）の審査が通ったあと、ビルドしたコミット
 | 1.5.0+36 | 2026-11-19 08:52 | [`d66560c`](https://github.com/ktakada42/saitama-gomi-calendar/commit/d66560c75c5495b96230008a9eff4d5d2b48965e) | clean | – | `19099009-9960-45c0-b4d3-5e09fd607979` |
 | 1.5.1+37 | 2026-11-20 11:05 | [`324e3f9`](https://github.com/ktakada42/saitama-gomi-calendar/commit/324e3f91c199be1b2f5346a133fb05e2ca4da725) | clean | – | `eca6c803-b26d-4594-9a06-6b3d1afff3d5` |
 | 1.5.1+38 | 2026-11-20 21:53 | [`41dbab9`](https://github.com/ktakada42/saitama-gomi-calendar/commit/41dbab96f508372a3357ccd45cef06be9d2c7d13) | clean | – | `d4f09e62-d43b-42da-9a07-d9cbe9483327` |
+| 1.5.2+39 | 2026-11-23 08:38 | [`f905974`](https://github.com/ktakada42/saitama-gomi-calendar/commit/f9059743793826abdb6009f9c6583f2254b52c29) | clean | – | `96eaffd0-0068-4646-a78b-df785590e1a1` |
+| 1.5.3+40 | 2026-11-28 15:08 | [`f905974`](https://github.com/ktakada42/saitama-gomi-calendar/commit/f9059743793826abdb6009f9c6583f2254b52c29) | dirty（11件） | – | `0fbdd6b9-a8a2-4842-b3c4-e40781d1ac4a` |
+| 1.5.3+41 | 2026-11-28 22:31 | [`d4fa780`](https://github.com/ktakada42/saitama-gomi-calendar/commit/d4fa7806cea18ebf83e4c67b8c410cd7c59d84c8) | dirty（13件） | – | `8f278f89-30a6-44f2-9906-da0536e0c0c1` |

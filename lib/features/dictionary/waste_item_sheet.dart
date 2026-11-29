@@ -32,20 +32,46 @@ Future<void> showWasteItemSheet(
     context: context,
     liquidGlass: isLiquidGlass,
     isScrollControlled: true,
-    builder: (context) => _WasteItemSheet(item: item, manualUrl: manualUrl),
+    builder: (context) => _WasteItemSheet(
+      item: item,
+      manualUrl: manualUrl,
+      isLiquidGlass: isLiquidGlass,
+    ),
   );
 }
 
 class _WasteItemSheet extends StatelessWidget {
-  const _WasteItemSheet({required this.item, required this.manualUrl});
+  const _WasteItemSheet({
+    required this.item,
+    required this.manualUrl,
+    required this.isLiquidGlass,
+  });
 
   final WasteItem item;
   final String manualUrl;
+  final bool isLiquidGlass;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final marks = item.marks;
+    final actionStyle =
+        FilledButton.styleFrom(
+          backgroundColor: isLiquidGlass ? colors.primary : null,
+          foregroundColor: isLiquidGlass ? colors.onPrimary : null,
+          iconColor: isLiquidGlass ? colors.onPrimary : null,
+        ).copyWith(
+          side: WidgetStateProperty.resolveWith((states) {
+            if (!states.contains(WidgetState.focused)) return null;
+            return BorderSide(
+              color: isLiquidGlass
+                  ? colors.onPrimary
+                  : colors.onSecondaryContainer,
+              width: 2,
+            );
+          }),
+        );
 
     return SafeArea(
       child: Padding(
@@ -97,6 +123,7 @@ class _WasteItemSheet extends StatelessWidget {
                   item.categoryId == 'battery') ...[
                 const SizedBox(height: 20),
                 FilledButton.tonalIcon(
+                  style: actionStyle,
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(
@@ -115,6 +142,7 @@ class _WasteItemSheet extends StatelessWidget {
               if (item.categoryId == 'notAccepted') ...[
                 const SizedBox(height: 20),
                 FilledButton.tonalIcon(
+                  style: actionStyle,
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(
@@ -131,6 +159,7 @@ class _WasteItemSheet extends StatelessWidget {
               if (item.categoryId == 'oversized') ...[
                 const SizedBox(height: 20),
                 FilledButton.tonalIcon(
+                  style: actionStyle,
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(

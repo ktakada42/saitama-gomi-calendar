@@ -301,6 +301,13 @@ void main() {
           'categoryLabel': '資源物1類',
           'note': '中をすすいで',
         },
+        {
+          'name': 'アイロン',
+          'kanaHead': 'あ',
+          'category': 'smallAppliance',
+          'categoryLabel': '小型家電',
+          'note': '回収ボックスへ',
+        },
       ],
     });
 
@@ -319,7 +326,7 @@ void main() {
       expect(find.text('市の家庭ごみの出し方マニュアル'), findsOneWidget);
     });
 
-    testWidgets('印を持たない品目は押せない', (tester) async {
+    testWidgets('補足や出し先への案内がない品目は押せない', (tester) async {
       await pumpApp(tester, const DictionaryPage(), dictionary: dictionary);
 
       // 行に出ている文字がすべてなので、押しても出すものがない。
@@ -327,6 +334,29 @@ void main() {
         find.widgetWithText(ListTile, 'ペットボトル'),
       );
       expect(tile.onTap, isNull);
+    });
+
+    testWidgets('印がない小型家電の品目から回収ボックスの場所を開ける', (tester) async {
+      await pumpApp(tester, const DictionaryPage(), dictionary: dictionary);
+
+      final tile = find.widgetWithText(ListTile, 'アイロン');
+      expect(
+        find.descendant(of: tile, matching: find.text('詳しい出し方を見る')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: tile,
+          matching: find.byIcon(Icons.warning_amber_rounded),
+        ),
+        findsNothing,
+      );
+      await tester.tap(find.text('アイロン'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('回収ボックスの場所を見る'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('浦和区の設置場所'), findsOneWidget);
     });
   });
 

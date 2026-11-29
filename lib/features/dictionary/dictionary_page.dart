@@ -363,7 +363,7 @@ class _Results extends StatelessWidget {
 
   /// 行の下段（subtitle）が何行になるか。
   ///
-  /// 印を持つ品目は、注意点の下に「押せば続きがある」ことを1行足す。
+  /// 詳細を持つ品目は、注意点の下に「押せば続きがある」ことを1行足す。
   /// 3行に膨らまないよう、そのときは注意点を1行に丸める。
   static int subtitleLines(WasteItem item) {
     if (item.hasDetail) return item.note.isEmpty ? 1 : 2;
@@ -912,9 +912,7 @@ class _KanaIndexEntry extends StatelessWidget {
 
 /// 一覧の1行。
 ///
-/// 早見表の印（★2・▶P9参照）を持つ品目は、行に収まる短さでは事情を
-/// 伝えきれないので、押すと詳しい出し方を出す。印を持たない品目は
-/// 行の文字がすべてなので押せるようにしない。
+/// 冊子の補足や出し先への案内がある品目は、押すと詳しい出し方を出す。
 class _ItemTile extends StatelessWidget {
   const _ItemTile(this.item, {required this.manualUrl, this.onOpened});
 
@@ -965,10 +963,11 @@ class _ItemTile extends StatelessWidget {
               ),
             );
     }
-    // 印は、画面の上の知らせと同じ注意の色で出す。どれも、一覧の区分だけを
-    // 見て出すと間違えることを伝えている。主色の緑では補足に見える。
-    final mark = item.marks.first;
-    final markColor = CautionStyle.color(theme.brightness);
+    final mark = item.marks.firstOrNull;
+    // 冊子の印には、画面の上の知らせと同じ注意の色を使う。
+    final detailColor = mark == null
+        ? theme.colorScheme.primary
+        : CautionStyle.color(theme.brightness);
     // 押せば続きがあることを、行の中で示す。注意点と同じ行に並べると
     // どちらも半端に切れるので、下に重ねる。
     return Column(
@@ -986,14 +985,18 @@ class _ItemTile extends StatelessWidget {
           ),
         Row(
           children: [
-            Icon(Icons.warning_amber_rounded, size: 13, color: markColor),
+            Icon(
+              mark == null ? Icons.chevron_right : Icons.warning_amber_rounded,
+              size: 13,
+              color: detailColor,
+            ),
             const SizedBox(width: 3),
             Expanded(
               child: Text(
-                mark.title,
+                mark?.title ?? '詳しい出し方を見る',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(color: markColor),
+                style: theme.textTheme.bodySmall?.copyWith(color: detailColor),
               ),
             ),
           ],
